@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HHC Systems · Sistemas integrados de gestión a medida</title>
+<meta name="description" content="HHC Systems diseña sistemas de gestión, bases de datos SQL, automatización de procesos y análisis de información a medida. Transformamos información dispersa en sistemas integrados de gestión.">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HHC Systems · Sistemas integrados de gestión a medida">
+<meta property="og:description" content="Conectamos datos, procesos y herramientas con soluciones tecnológicas diseñadas a partir de cómo funciona cada organización.">
+<meta property="og:locale" content="es_AR">
+<link rel="icon" type="image/png" href="assets/hhc-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+<style>
+/* ============ Tokens ============ */
+:root{
+  color-scheme:dark;
+  --bg:#05070b; --bg-2:#070b11; --surface:#0a1019; --surface-2:#0d1522;
+  --line:#151f2c; --line-2:#24344b;
+  --ink:#f2f5f9;          /* texto principal */
+  --mut:#8e9db2;          /* gris azulado: texto secundario */
+  --dim:#56657a;          /* solo decorativo */
+  --blue:#0072f7;         /* azul de la marca */
+  --blue-hi:#4a95ff;      /* azul para texto sobre fondo oscuro */
+  --blue-btn:#0066e0;     /* fondo de botón (contraste AA con blanco) */
+  --mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Menlo,Consolas,monospace;
+  --nav-h:72px; --r:12px;
+  --pad-x:max(5vw,20px);
+}
+*,*::before,*::after{box-sizing:border-box}
+*{min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:650;font-stretch:108%;line-height:1.08;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+::selection{background:var(--blue);color:#fff}
+:focus-visible{outline:2px solid var(--blue-hi);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:16px;top:-60px;z-index:20;background:var(--blue-btn);color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none}
+.skip:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(80px,11vw,150px) var(--pad-x)}
+.eyebrow{font:500 12.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--blue-hi);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--blue)}
+.head{max-width:780px;display:grid;gap:22px;margin-bottom:clamp(48px,6vw,80px)}
+.head h2{font-size:clamp(32px,4.4vw,54px);letter-spacing:-.022em}
+.head p{color:var(--mut);font-size:clamp(17px,1.5vw,19px);max-width:40em}
+.ph{color:var(--mut);font-style:italic;font-weight:400;border-bottom:1px dashed var(--dim)}
+
+/* ============ Botones ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:8px;font:600 15.5px/1 Archivo,system-ui,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background .2s,border-color .2s,color .2s}
+.btn-primary{background:var(--blue-btn);color:#fff}
+.btn-primary:hover{background:var(--blue)}
+.btn-ghost{border-color:var(--line-2);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--blue-hi);color:#fff}
+.btn svg{width:16px;height:16px}
+.btn-sm{min-height:40px;padding:0 16px;font-size:14.5px}
+
+/* ============ Navegación ============ */
+.nav{position:fixed;inset:0 0 auto;z-index:10;height:var(--nav-h);padding:0 var(--pad-x);border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.nav.scrolled,.nav.open{background:rgba(5,7,11,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:32px}
+.brand{display:flex;align-items:center;flex:none}
+.brand img{height:40px;width:auto}
+.menu{margin-left:auto;display:flex;align-items:center;gap:4px}
+.menu a:not(.btn){color:var(--mut);text-decoration:none;font-size:15px;padding:10px 14px;border-radius:6px;transition:color .2s}
+.menu a:not(.btn):hover,.menu a[aria-current="true"]{color:var(--ink)}
+.menu .btn{margin-left:12px}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line-2);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;place-items:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:1.5px;background:currentColor;position:relative;transition:transform .25s,background .25s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.nav.open .burger span{background:transparent}
+.nav.open .burger span::before{transform:translateY(6px) rotate(45deg)}
+.nav.open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:860px){
+  .burger{display:grid}
+  .menu{position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px var(--pad-x) 24px;background:rgba(5,7,11,.97);border-bottom:1px solid var(--line);display:none}
+  .nav.open .menu{display:flex}
+  .menu a:not(.btn){padding:16px 0;border-bottom:1px solid var(--line);font-size:17px;border-radius:0}
+  .menu .btn{margin:20px 0 0}
+  .brand img{height:34px}
+}
+
+/* ============ Hero ============ */
+.hero{position:relative;min-height:min(100svh,940px);display:grid;align-items:center;padding:calc(var(--nav-h) + 48px) var(--pad-x) 72px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 68% 48%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse 70% 70% at 68% 48%,#000 0%,transparent 70%);opacity:.55;pointer-events:none}
+.hero .wrap{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,74px);letter-spacing:-.03em;line-height:1.02;margin-top:26px}
+.hero .lead{color:var(--mut);font-size:clamp(17px,1.55vw,20px);max-width:33em;margin:26px 0 38px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.pillars{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font:13px/1.4 var(--mono);color:var(--mut);list-style:none;padding-left:0}
+.pillars li{display:flex;align-items:center;gap:10px}
+.pillars li::before{content:"";width:6px;height:6px;border:1px solid var(--blue-hi);border-radius:50%}
+.hero figure{margin:0}
+.hero-svg{width:100%;height:auto;overflow:visible}
+.hero-svg .tr{fill:none;stroke:var(--line-2);stroke-width:1.5}
+.hero-svg .tr.out{stroke:#1d4f94}
+.hero-svg .pl{fill:none;stroke:var(--blue-hi);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:5 95;animation:flow 5s linear infinite}
+.hero-svg .nd{fill:var(--bg);stroke:var(--mut);stroke-width:1.5}
+.hero-svg .nd.out{stroke:var(--blue-hi)}
+.hero-svg .nd.main{fill:var(--blue);stroke:var(--blue-hi)}
+.hero-svg .lb{fill:var(--mut);font:14px var(--mono)}
+.hero-svg .lb.out{fill:var(--ink)}
+.hero-svg .chip{fill:url(#chipg);stroke:var(--blue);stroke-width:1.5}
+.hero-svg .chip-in{fill:none;stroke:var(--line-2);stroke-dasharray:2 4}
+.hero-svg .pin{fill:var(--blue)}
+.hero-svg .glow{animation:breathe 7s ease-in-out infinite;transform-origin:310px 260px}
+@media(max-width:600px){.hero-svg .lb{font-size:18px}}
+@keyframes flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes breathe{0%,100%{opacity:.7}50%{opacity:1}}
+@media(max-width:960px){
+  .hero{min-height:0}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero figure{max-width:620px;width:100%;margin:0 auto}
+}
+
+/* ============ Filosofía ============ */
+.philo{border-top:1px solid var(--line)}
+.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.principle{background:var(--bg);padding:clamp(28px,3.4vw,44px);display:grid;gap:28px;align-content:start;transition:background .3s}
+.principle svg{order:-1;max-width:280px;height:120px}
+.principle:hover{background:var(--bg-2)}
+.principle .k{font:12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--blue-hi)}
+.principle h3{font-size:clamp(20px,1.9vw,24px);margin:14px 0 12px;letter-spacing:-.01em}
+.principle p{color:var(--mut);font-size:15.5px}
+.dg{width:100%;height:auto}
+.dg .l{fill:none;stroke:var(--line-2);stroke-width:1.5}
+.dg .l.on{stroke:var(--blue)}
+.dg .l.dash{stroke-dasharray:4 5}
+.dg .a{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.dg .n{fill:var(--bg);stroke:var(--mut);stroke-width:1.5}
+.dg .n.on{fill:var(--blue);stroke:var(--blue-hi)}
+.dg .area{fill:var(--blue);fill-opacity:.12;stroke:none}
+.dg .lvl{fill:var(--blue);fill-opacity:.22}
+.dg text{fill:var(--mut);font:10.5px var(--mono)}
+.dg .pl{display:none}
+.band.philo{padding-bottom:clamp(56px,7vw,96px)}
+@media(max-width:720px){.principles{grid-template-columns:minmax(0,1fr)}}
+
+/* Animación de los diagramas: corre en bucle una vez que la tarjeta entra en pantalla.
+   Sin animación (prefers-reduced-motion) se ve el estado final de cada diagrama. */
+@media(prefers-reduced-motion:no-preference){
+  .dg *{transform-box:fill-box;transform-origin:center}
+  .js .principle:not(.in) .dg *{animation-play-state:paused}
+  .dg .pl{display:inline;fill:none;stroke:var(--blue-hi);stroke-width:2;stroke-linecap:round;stroke-dasharray:6 94;animation:flow 3.2s linear infinite}
+  /* Emergencia: las partes aisladas se apagan y emerge la estructura conectada */
+  .dg-a .iso{animation:dgDim 6s ease-in-out infinite}
+  .dg-a .tri{stroke-dasharray:100;animation:dgDraw 6s ease-in-out infinite}
+  .dg-a .area{animation:dgFill 6s ease-in-out infinite}
+  .dg-a .core{animation:dgPop 6s ease-in-out infinite}
+  /* Integración: nodos sueltos a la deriva; los conectados fluyen hacia un núcleo */
+  .dg-b .drift{animation:dgDrift 4.5s ease-in-out infinite alternate}
+  .dg-b .drift:nth-child(2n){animation-duration:6s;animation-direction:alternate-reverse}
+  .dg-b .hub{animation:dgBeat 3.2s ease-in-out infinite}
+  /* No linealidad: la curva avanza lento y se dispara al final */
+  .dg-c .curve{stroke-dasharray:100;animation:dgDraw 5s cubic-bezier(.7,0,.9,.5) infinite}
+  .dg-c .end{animation:dgPop 5s ease-in-out infinite}
+  .dg-c .start{animation:dgBeat 5s ease-in-out infinite}
+  /* Tiempo: el stock se llena con demora y la retroalimentación circula */
+  .dg-d .lvl{transform-origin:bottom;animation:dgFillUp 7s ease-in-out infinite}
+  .dg-d .loopd{animation:dgMarch 1.4s linear infinite}
+}
+@keyframes dgDraw{0%{stroke-dashoffset:100;opacity:1}40%{stroke-dashoffset:0}85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes dgFill{0%,30%{opacity:0}50%,85%{opacity:1}100%{opacity:0}}
+@keyframes dgPop{0%,40%{transform:scale(0);opacity:0}50%{transform:scale(1.5);opacity:1}58%,85%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+@keyframes dgDim{0%,20%{opacity:1}45%,80%{opacity:.3}100%{opacity:1}}
+@keyframes dgDrift{from{transform:translate(0,0)}to{transform:translate(5px,-6px)}}
+@keyframes dgBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@keyframes dgFillUp{0%{transform:scaleY(.12)}55%,80%{transform:scaleY(1)}100%{transform:scaleY(.12)}}
+@keyframes dgMarch{to{stroke-dashoffset:-18}}
+
+/* ============ Soluciones ============ */
+.solutions{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band.solutions{padding-block:clamp(56px,7vw,96px)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px 28px;display:flex;flex-direction:column;gap:14px;transition:border-color .3s,transform .3s}
+.card::before{content:"";position:absolute;left:26px;right:26px;top:-1px;height:1px;background:linear-gradient(90deg,var(--blue),transparent);opacity:0;transition:opacity .3s}
+.card:hover{border-color:var(--line-2)}
+.card:hover::before{opacity:1}
+.ico{width:54px;height:54px;border:1px solid var(--line-2);border-radius:10px;display:grid;place-items:center;color:var(--blue-hi);background:var(--bg-2);margin-bottom:10px}
+.ico svg{width:30px;height:30px}
+.card h3{font-size:20px;letter-spacing:-.01em}
+.card p{color:var(--mut);font-size:15.5px}
+.tags{list-style:none;margin:auto 0 0;padding:16px 0 0;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line)}
+.tags li{font:12px/1 var(--mono);color:var(--mut);padding:7px 9px;border:1px solid var(--line-2);border-radius:5px}
+@media(max-width:1060px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+
+/* ============ Metodología ============ */
+.method .loop{position:relative;height:40px;margin-left:28px;width:calc(4 * ((100% - 96px) / 5 + 24px));border:1px dashed var(--line-2);border-bottom:0;border-radius:14px 14px 0 0}
+.method .loop::after{content:"";position:absolute;left:-5px;bottom:-1px;border:5px solid transparent;border-top:7px solid var(--blue-hi);border-bottom:0}
+.method .loop span{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);background:var(--bg);padding:0 14px;font:12px var(--mono);letter-spacing:.06em;color:var(--mut);white-space:nowrap}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.step{position:relative;display:grid;gap:14px;align-content:start}
+.step::after{content:"";position:absolute;top:28px;left:64px;right:-20px;height:1px;background:var(--line-2)}
+.step:last-child::after{display:none}
+.step .node{width:56px;height:56px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font:13px var(--mono);color:var(--blue-hi);background:var(--bg);position:relative;z-index:1}
+.step:first-child .node,.step:last-child .node{border-color:var(--blue)}
+.step .node::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid var(--line)}
+.step h3{font-size:18.5px;margin-top:8px;letter-spacing:-.005em}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.pts li{position:relative;padding-left:16px;color:var(--mut);font-size:15px;line-height:1.45}
+.pts li::before{content:"";position:absolute;left:0;top:.68em;width:7px;height:1px;background:var(--blue-hi)}
+.method .note{display:none}
+
+/* Quiénes somos */
+.team{margin-top:clamp(64px,8vw,112px);padding-top:clamp(40px,5vw,56px);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:28px clamp(32px,5vw,72px)}
+.team h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.015em}
+.members{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.member{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 16px;align-content:start}
+.member .ini{grid-row:span 3;width:48px;height:48px;border-radius:50%;border:1px solid var(--blue);display:grid;place-items:center;font:13px var(--mono);color:var(--blue-hi)}
+.member h4{margin:3px 0 4px;font-size:17px;font-weight:600;font-stretch:108%}
+.member p{color:var(--mut);font-size:14.5px;line-height:1.45}
+@media(max-width:1000px){.team{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.members{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){
+  .method .loop{display:none}
+  .flow{grid-template-columns:minmax(0,1fr);gap:0}
+  .step{grid-template-columns:56px minmax(0,1fr);column-gap:24px;row-gap:6px;padding-bottom:36px}
+  .step .node{grid-row:span 2}
+  .step h3{margin-top:14px}
+  .step::after{top:62px;bottom:6px;left:28px;right:auto;width:1px;height:auto}
+  .step:last-child{padding-bottom:0}
+  .method .note{display:flex;align-items:center;gap:10px;margin:32px 0 0 80px;font:13px var(--mono);color:var(--mut)}
+}
+
+/* ============ Contacto ============ */
+.contact{border-top:1px solid var(--line);position:relative;overflow:hidden}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(40px,6vw,96px);align-items:start}
+.contact h2{font-size:clamp(32px,4.4vw,54px);letter-spacing:-.022em}
+.contact .lead{color:var(--mut);font-size:clamp(17px,1.5vw,19px);margin:22px 0 40px;max-width:32em}
+.cdata{margin:0;border-top:1px solid var(--line)}
+.cdata div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cdata dt{font:12.5px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.cdata dd{margin:0;overflow-wrap:anywhere}
+.cdata a{text-decoration:none;border-bottom:1px solid var(--line-2)}
+.cdata a:hover{border-color:var(--blue-hi)}
+.form{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,3.4vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.field{display:grid;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:14px;font-weight:500;color:var(--ink)}
+.field label small{color:var(--mut);font-weight:400}
+.field input,.field textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg-2);border:1px solid var(--line-2);border-radius:8px;padding:12px 14px;min-height:50px;width:100%;transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:150px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,114,247,.22)}
+.field [aria-invalid="true"]{border-color:#ff6b6b}
+.field [aria-invalid="true"]:focus{border-color:#ff6b6b;box-shadow:0 0 0 3px rgba(255,107,107,.2)}
+.field-error{font-size:13.5px;line-height:1.4;color:#ff8a80;display:flex;align-items:center;gap:7px}
+.field-error:empty{display:none}
+.field-error::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:currentColor}
+.btn .wa-ico{width:19px;height:19px}
+.head-sm{margin-bottom:clamp(32px,4vw,48px)}
+.form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;margin-top:6px}
+.form-status{font-size:14.5px;color:var(--mut);flex:1 1 220px}
+.form-status.ok{color:#5fd39a}.form-status.err{color:#ff8a80}
+@media(max-width:900px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.form{grid-template-columns:minmax(0,1fr)}}
+
+/* ============ Footer ============ */
+.footer{border-top:1px solid var(--line);padding:clamp(56px,7vw,88px) var(--pad-x) 32px;background:var(--bg-2)}
+.footer .grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.2fr);gap:40px}
+.footer img{height:44px;width:auto}
+.footer .about{color:var(--mut);font-size:15px;max-width:26em;margin-top:22px}
+.footer h2{font:12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:18px}
+.footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+.footer ul a{text-decoration:none;color:var(--ink)}
+.footer ul a:hover{color:var(--blue-hi)}
+.footer .legal{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--mut)}
+@media(max-width:820px){.footer .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.footer .grid>:first-child{grid-column:1/-1}}
+@media(max-width:480px){.footer .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ============ Aparición al hacer scroll ============ */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.6,.2,1),transform .8s cubic-bezier(.2,.6,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-svg .pl{display:none}
+  .hero-svg .glow{animation:none}
+  .js .rv{opacity:1;transform:none;transition:none}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<!-- ================= NAVEGACIÓN ================= -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="HHC Systems, ir al inicio">
+      <img src="assets/hhc-logo.png" alt="HHC Systems" width="600" height="160">
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span></button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#filosofia">Filosofía</a>
+      <a href="#soluciones">Soluciones</a>
+      <a href="#metodologia">Cómo trabajamos</a>
+      <a class="btn btn-primary btn-sm" href="#contacto">Contactanos</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 1. HERO ================= -->
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow rv">Pensamiento en sistemas aplicado a la gestión</p>
+      <h1 id="hero-title" class="rv" style="--d:.08s">Conectamos lo que hace funcionar a tu organización.</h1>
+      <p class="lead rv" style="--d:.16s">Diseñamos sistemas tecnológicos que integran información, procesos y capacidades para transformar la manera en que las organizaciones operan y toman decisiones.</p>
+      <div class="cta rv" style="--d:.24s">
+        <a class="btn btn-primary" href="#soluciones">Conocé nuestras soluciones
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="btn btn-ghost" href="#contacto">Contactanos</a>
+      </div>
+      <ul class="pillars rv" style="--d:.32s" aria-label="Áreas de trabajo">
+        <li>Datos</li><li>Procesos</li><li>Herramientas</li><li>Decisiones</li>
+      </ul>
+    </div>
+    <figure class="rv" style="--d:.2s">
+      <!-- El diagrama se genera en el script (ver buildHero) -->
+      <div id="hero-diagram" role="img" aria-label="Diagrama: flujos de información de distintas áreas (ventas, stock, finanzas, personal, compras y clientes) convergen en un núcleo integrado que produce indicadores, reportes y decisiones."></div>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 2. FILOSOFÍA ================= -->
+<section class="band philo" id="filosofia" aria-labelledby="philo-title">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow rv">Nuestra filosofía</p>
+      <h2 id="philo-title" class="rv">Pensar en sistemas. Actuar sobre las conexiones.</h2>
+      <p class="rv">Toda organización es un sistema: áreas, personas, datos y herramientas que se influyen entre sí. Su potencial no depende solo de cada parte, sino de cómo interactúan. Por eso, antes de diseñar una herramienta, entendemos el sistema en el que va a funcionar.</p>
+    </div>
+
+    <div class="principles">
+      <article class="principle rv">
+        <div>
+          <p class="k">Emergencia</p>
+          <h3>El todo es más que la suma de sus partes.</h3>
+          <p>Lo que una organización logra surge de las relaciones entre sus áreas, personas y herramientas. Por eso miramos las conexiones, no solo las piezas.</p>
+        </div>
+        <svg class="dg dg-a" viewBox="0 0 280 120" aria-hidden="true">
+          <g class="iso"><circle class="n" cx="34" cy="42" r="5"/><circle class="n" cx="86" cy="42" r="5"/><circle class="n" cx="60" cy="88" r="5"/></g>
+          <path class="a" d="M118 64h40M152 58l6 6-6 6"/>
+          <path class="area" d="M194 42H246L220 88Z"/>
+          <path class="l on tri" pathLength="100" d="M194 42H246L220 88Z"/>
+          <circle class="n" cx="194" cy="42" r="5"/><circle class="n" cx="246" cy="42" r="5"/><circle class="n" cx="220" cy="88" r="5"/>
+          <circle class="n on core" cx="220" cy="58" r="3.5"/>
+        </svg>
+      </article>
+
+      <article class="principle rv" style="--d:.08s">
+        <div>
+          <p class="k">Integración</p>
+          <h3>La integración genera valor.</h3>
+          <p>Datos aislados, procesos desconectados y herramientas que se superponen limitan a una organización. Articulados, funcionan como un sistema coherente.</p>
+        </div>
+        <svg class="dg dg-b" viewBox="0 0 280 120" aria-hidden="true">
+          <circle class="n drift" cx="28" cy="30" r="5"/><circle class="n drift" cx="78" cy="48" r="5"/><circle class="n drift" cx="40" cy="86" r="5"/><circle class="n drift" cx="94" cy="96" r="5"/>
+          <path class="a" d="M118 64h40M152 58l6 6-6 6"/>
+          <path class="l on" d="M188 30V66M214 30V66M240 30V66M266 30V66M188 66H266M227 66V98"/>
+          <path class="pl" pathLength="100" d="M188 30V66H227V98"/>
+          <path class="pl" pathLength="100" d="M214 30V66H227V98" style="animation-delay:-.8s"/>
+          <path class="pl" pathLength="100" d="M240 30V66H227V98" style="animation-delay:-1.6s"/>
+          <path class="pl" pathLength="100" d="M266 30V66H227V98" style="animation-delay:-2.4s"/>
+          <circle class="n" cx="188" cy="30" r="5"/><circle class="n" cx="214" cy="30" r="5"/><circle class="n" cx="240" cy="30" r="5"/><circle class="n" cx="266" cy="30" r="5"/>
+          <circle class="n on hub" cx="227" cy="100" r="6"/>
+        </svg>
+      </article>
+
+      <article class="principle rv">
+        <div>
+          <p class="k">No linealidad</p>
+          <h3>Los sistemas tienen dinámicas no lineales.</h3>
+          <p>Un cambio pequeño y bien ubicado puede transformar mucho; un problema menor, acumulado, puede volverse grave. Buscamos las causas, no solo los síntomas.</p>
+        </div>
+        <svg class="dg dg-c" viewBox="0 0 280 120" aria-hidden="true">
+          <path class="l" d="M24 104H266M24 104V10"/>
+          <path class="l dash" d="M24 104L266 74"/>
+          <path class="l on curve" pathLength="100" d="M24 104C150 104 210 94 262 16" stroke-width="2"/>
+          <circle class="n on start" cx="44" cy="104" r="3.5"/>
+          <circle class="n on end" cx="262" cy="16" r="5"/>
+          <text x="34" y="96">causa</text><text x="208" y="16" text-anchor="end">efecto</text>
+        </svg>
+      </article>
+
+      <article class="principle rv" style="--d:.08s">
+        <div>
+          <p class="k">Tiempo y retroalimentación</p>
+          <h3>El tiempo también es parte del sistema.</h3>
+          <p>Acumulaciones, demoras y retroalimentaciones hacen que los efectos tarden en verse. Diseñamos para cómo funciona hoy la organización y para cómo va a evolucionar.</p>
+        </div>
+        <svg class="dg dg-d" viewBox="0 0 280 120" aria-hidden="true">
+          <path class="l" d="M12 74H98M176 74H262"/>
+          <path class="pl" pathLength="100" d="M12 74H98"/>
+          <path class="pl" pathLength="100" d="M176 74H262" style="animation-delay:-1.6s"/>
+          <path class="a" d="M92 68l6 6-6 6M256 68l6 6-6 6"/>
+          <path class="a" d="M44 66L60 82V66L44 82Z"/>
+          <rect class="l" x="102" y="42" width="70" height="56" rx="3"/>
+          <rect class="lvl" x="103.5" y="70" width="67" height="26.5"/>
+          <path class="l on dash loopd" d="M137 42V18H52V58"/>
+          <path class="a" d="M47 53l5 6 5-6" style="stroke:var(--blue)"/>
+          <path class="a" d="M92 12l-6 12M99 12l-6 12" style="stroke:var(--blue-hi)"/>
+          <text x="112" y="114">stock</text><text x="186" y="64">flujo</text><text x="104" y="34" style="fill:var(--blue-hi)">demora</text>
+        </svg>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. SOLUCIONES ================= -->
+<section class="band solutions" id="soluciones" aria-labelledby="sol-title">
+  <div class="wrap">
+    <div class="head head-sm">
+      <h2 id="sol-title" class="rv">Nuestras soluciones</h2>
+    </div>
+    <div class="cards">
+      <article class="card rv">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="16" cy="7" rx="10" ry="3.5"/><path d="M6 7v18c0 1.9 4.5 3.5 10 3.5s10-1.6 10-3.5V7M6 13c0 1.9 4.5 3.5 10 3.5S26 14.9 26 13M6 19c0 1.9 4.5 3.5 10 3.5S26 20.9 26 19"/></svg>
+        </div>
+        <h3>Arquitectura de datos</h3>
+        <p>Centralizamos, estructuramos e integramos la información en bases de datos SQL diseñadas y administradas según cómo opera tu organización.</p>
+        <ul class="tags"><li>Modelado SQL</li><li>Centralización</li><li>Integración</li><li>Administración</li></ul>
+      </article>
+
+      <article class="card rv" style="--d:.06s">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="26" height="22" rx="2.5"/><path d="M3 10h26M11 10v17M15 15h10M15 19h7M15 23h9"/></svg>
+        </div>
+        <h3>Sistemas de gestión</h3>
+        <p>Desarrollamos plataformas e interfaces a medida, para que cada área trabaje con la información que necesita, cuando la necesita.</p>
+        <ul class="tags"><li>Plataformas web</li><li>Interfaces a medida</li><li>Roles y permisos</li></ul>
+      </article>
+
+      <article class="card rv" style="--d:.12s">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="9" r="3"/><circle cx="26" cy="23" r="3"/><path d="M9 9h8l4 4v6l2 2"/><path d="M23 23h-8l-4-4v-6l-2-2" opacity=".55"/><path d="M19 9h4v4" /></svg>
+        </div>
+        <h3>Automatización de procesos</h3>
+        <p>Conectamos herramientas y automatizamos tareas operativas repetitivas para reducir errores, evitar la doble carga y liberar tiempo.</p>
+        <ul class="tags"><li>Integraciones</li><li>APIs</li><li>Flujos automáticos</li></ul>
+      </article>
+
+      <article class="card rv" style="--d:.18s">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 28h24M7 24v-6M13 24v-9M19 24v-5M25 24V11"/><path d="M5 14l8-6 6 4 7-7"/><circle cx="26" cy="5" r="1.8" fill="currentColor"/></svg>
+        </div>
+        <h3>Análisis de información</h3>
+        <p>Transformamos datos en información útil: tableros, reportes e indicadores para tomar decisiones con fundamento.</p>
+        <ul class="tags"><li>Tableros</li><li>Reportes</li><li>Indicadores</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. CÓMO TRABAJAMOS ================= -->
+<section class="band method" id="metodologia" aria-labelledby="met-title">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow rv">Cómo trabajamos</p>
+      <h2 id="met-title" class="rv">Primero entendemos el sistema. Después construimos.</h2>
+      <p class="rv">Cada solución parte de una comprensión integral de la organización. El proceso es un ciclo: lo que medimos alimenta la siguiente mejora.</p>
+    </div>
+
+    <div class="loop rv" aria-hidden="true"><span>retroalimentación</span></div>
+    <ol class="flow">
+      <li class="step rv"><span class="node" aria-hidden="true">01</span><h3>Comprender el sistema</h3>
+        <ul class="pts"><li>Áreas y procesos</li><li>Datos y herramientas</li><li>Cómo se relacionan</li></ul></li>
+      <li class="step rv" style="--d:.06s"><span class="node" aria-hidden="true">02</span><h3>Identificar las conexiones críticas</h3>
+        <ul class="pts"><li>Información que se pierde</li><li>Trabajo duplicado</li><li>Puntos de mayor impacto</li></ul></li>
+      <li class="step rv" style="--d:.12s"><span class="node" aria-hidden="true">03</span><h3>Diseñar la arquitectura</h3>
+        <ul class="pts"><li>Estructura de datos</li><li>Componentes e integraciones</li><li>Antes de escribir código</li></ul></li>
+      <li class="step rv" style="--d:.18s"><span class="node" aria-hidden="true">04</span><h3>Implementar e integrar</h3>
+        <ul class="pts"><li>Construcción por etapas</li><li>Conexión con lo que ya funciona</li></ul></li>
+      <li class="step rv" style="--d:.24s"><span class="node" aria-hidden="true">05</span><h3>Medir, aprender y evolucionar</h3>
+        <ul class="pts"><li>Resultados en el tiempo</li><li>Ajustes continuos</li><li>Evoluciona con la organización</li></ul></li>
+    </ol>
+    <p class="note">↺ Y el ciclo vuelve a empezar.</p>
+
+    <div class="team rv" id="equipo">
+      <h3>Quiénes somos</h3>
+      <ul class="members">
+        <li class="member"><span class="ini" aria-hidden="true">AS</span><h4>Alejandro Saravia</h4><p>Analista de datos</p><p>Desarrollador de sistemas de gestión de datos</p></li>
+        <li class="member"><span class="ini" aria-hidden="true">FH</span><h4>Federico Huespe</h4><p>Ingeniero en sistemas</p><p>Desarrollador de sistemas de gestión interna</p></li>
+        <li class="member"><span class="ini" aria-hidden="true">SG</span><h4>Santiago Grau</h4><p>Desarrollador de sistemas de gestión</p><p>Programador de agentes de gestión con IA</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. CONTACTO ================= -->
+<section class="band contact" id="contacto" aria-labelledby="ct-title">
+  <div class="wrap">
+    <div>
+      <h2 id="ct-title" class="rv">Contactanos</h2>
+      <p class="lead rv">Cada organización tiene una estructura propia. Comentanos tu situación y desarrollemos una solución personalizada.</p>
+      <dl class="cdata rv">
+        <div><dt>Email</dt><dd data-contact="email"></dd></div>
+        <div><dt>Teléfono</dt><dd data-contact="phone"></dd></div>
+      </dl>
+    </div>
+
+    <form class="form rv" id="contact-form" novalidate>
+      <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required aria-describedby="e-nombre"><p class="field-error" id="e-nombre"></p></div>
+      <div class="field"><label for="f-empresa">Empresa <small>(opcional)</small></label><input id="f-empresa" name="empresa" autocomplete="organization"></div>
+      <div class="field full"><label for="f-email">Correo electrónico</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="e-email"><p class="field-error" id="e-email"></p></div>
+      <div class="field full"><label for="f-mensaje">Mensaje</label><textarea id="f-mensaje" name="mensaje" required aria-describedby="e-mensaje" placeholder="Contanos brevemente qué necesita tu organización."></textarea><p class="field-error" id="e-mensaje"></p></div>
+      <div class="form-foot">
+        <button class="btn btn-primary" type="submit">
+          <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          Continuar por WhatsApp
+        </button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite">Se abrirá WhatsApp con tu consulta lista para enviar.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <img src="assets/hhc-logo.png" alt="HHC Systems" width="600" height="160" loading="lazy">
+        <p class="about">Diseñamos sistemas de gestión, integración de datos y automatización de procesos a medida, a partir de una comprensión integral de cada organización.</p>
+      </div>
+      <nav aria-labelledby="ft-nav">
+        <h2 id="ft-nav">Secciones</h2>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#filosofia">Filosofía</a></li>
+          <li><a href="#soluciones">Soluciones</a></li>
+          <li><a href="#metodologia">Cómo trabajamos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li data-contact="email"></li>
+          <li data-contact="phone"></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span id="year">2026</span> HHC Systems. Todos los derechos reservados.</span>
+      <span>Sistemas integrados de gestión a medida.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   CONFIGURACIÓN DEL SITIO
+   ===================================================================== */
+// Número de WhatsApp que recibe las consultas del formulario (formato internacional).
+const WHATSAPP_NUMBER = '+5493812075235';
+
+// Datos de contacto visibles en la sección Contacto y en el footer.
+// Un campo en null se muestra como marcador pendiente.
+const SITE = {
+  email: 'hhcdevsystems@gmail.com',
+  phone: '+54 9 381 207-5235'
+};
+
+document.documentElement.classList.replace('no-js', 'js');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Diagrama del hero: flujos que convergen en un núcleo ---------- */
+(function buildHero(){
+  const host = document.getElementById('hero-diagram');
+  if (!host) return;
+  const CHIP = {x0:250, x1:370, y0:200, y1:320};
+
+  // Ruta tipo circuito: horizontal, codo a 45°, vertical, codo a 45°, horizontal.
+  const route = (x0, y0, xb, yp, xe) => {
+    if (y0 === yp) return `M${x0} ${y0}H${xe}`;
+    const s = Math.sign(yp - y0), c = Math.min(10, Math.abs(yp - y0) / 2);
+    return `M${x0} ${y0}H${xb - c}L${xb} ${y0 + s * c}V${yp - s * c}L${xb + c} ${yp}H${xe}`;
+  };
+
+  // Entradas: [etiqueta, y de origen, y del pin en el núcleo, x del codo]
+  const inputs = [
+    ['Ventas', 60, 215, 222], ['Stock', 140, 233, 202], ['Finanzas', 215, 251, 182],
+    ['Personal', 305, 269, 182], ['Compras', 380, 287, 202], ['Clientes', 460, 305, 222]
+  ];
+  const traces = inputs.map(([label, y, pin, xb]) => ({ d: route(110, y, xb, pin, CHIP.x0), node: [110, y], label, dir: 'in' }));
+  traces.push(
+    { d: 'M282 84V200', node: [282, 84], dir: 'in' },
+    { d: 'M310 40V200', node: [310, 40], dir: 'in' },
+    { d: 'M420 40V124L400 144H348L338 154V200', node: [420, 40], dir: 'in' },
+    { d: 'M282 436V320', node: [282, 436], dir: 'in' },
+    { d: 'M310 480V320', node: [310, 480], dir: 'in' },
+    { d: 'M420 480V396L400 376H348L338 366V320', node: [420, 480], dir: 'in' },
+    { d: 'M370 236H430L446 220H500', node: [500, 220], label: 'Indicadores', dir: 'out' },
+    { d: 'M370 260H500', node: [500, 260], label: 'Decisiones', dir: 'out', main: true },
+    { d: 'M370 284H430L446 300H500', node: [500, 300], label: 'Reportes', dir: 'out' }
+  );
+
+  let paths = '', pulses = '', nodes = '', labels = '';
+  traces.forEach((t, i) => {
+    const out = t.dir === 'out';
+    paths += `<path class="tr${out ? ' out' : ''}" d="${t.d}"/>`;
+    const dur = (4.2 + (i * 0.73) % 2.4).toFixed(2), delay = (-(i * 1.37) % dur).toFixed(2);
+    pulses += `<path class="pl" pathLength="100" d="${t.d}" style="animation-duration:${dur}s;animation-delay:${delay}s"/>`;
+    const [x, y] = t.node;
+    nodes += `<circle class="nd${out ? ' out' : ''}${t.main ? ' main' : ''}" cx="${x}" cy="${y}" r="${t.main ? 6 : 4.5}"/>`;
+    if (t.label) labels += out
+      ? `<text class="lb out" x="${x + 16}" y="${y + 5}">${t.label}</text>`
+      : `<text class="lb" x="${x - 16}" y="${y + 5}" text-anchor="end">${t.label}</text>`;
+  });
+
+  // Pines del núcleo en cada punto de conexión
+  let pins = '';
+  [215, 233, 251, 269, 287, 305].forEach(y => pins += `<rect class="pin" x="${CHIP.x0 - 3}" y="${y - 2}" width="6" height="4" rx="1"/>`);
+  [236, 260, 284].forEach(y => pins += `<rect class="pin" x="${CHIP.x1 - 3}" y="${y - 2}" width="6" height="4" rx="1"/>`);
+  [282, 310, 338].forEach(x => pins += `<rect class="pin" x="${x - 2}" y="${CHIP.y0 - 3}" width="4" height="6" rx="1"/><rect class="pin" x="${x - 2}" y="${CHIP.y1 - 3}" width="4" height="6" rx="1"/>`);
+
+  host.innerHTML = `<svg class="hero-svg" viewBox="0 0 640 520" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="hglow"><stop offset="0" stop-color="#0072f7" stop-opacity=".32"/><stop offset=".55" stop-color="#0072f7" stop-opacity=".07"/><stop offset="1" stop-color="#0072f7" stop-opacity="0"/></radialGradient>
+      <linearGradient id="chipg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e1828"/><stop offset="1" stop-color="#070b11"/></linearGradient>
+    </defs>
+    <circle class="glow" cx="310" cy="260" r="190" fill="url(#hglow)"/>
+    ${paths}${pulses}
+    <rect class="chip" x="${CHIP.x0}" y="${CHIP.y0}" width="120" height="120" rx="14"/>
+    <rect class="chip-in" x="262" y="212" width="96" height="96" rx="8"/>
+    ${pins}
+    <image href="assets/hhc-mark.png" x="278" y="234" width="64" height="52"/>
+    ${nodes}${labels}
+  </svg>`;
+})();
+
+/* ---------- Datos de contacto configurables ---------- */
+(function renderContact(){
+  const fmt = {
+    email:    v => `<a href="mailto:${v}">${v}</a>`,
+    phone:    v => `<a href="tel:${v.replace(/[^\d+]/g, '')}">${v}</a>`
+  };
+  const pending = { email: '[email de contacto]', phone: '[teléfono]' };
+  document.querySelectorAll('[data-contact]').forEach(el => {
+    const k = el.dataset.contact, v = SITE[k];
+    el.innerHTML = v ? fmt[k](v) : `<span class="ph">${pending[k]}</span>`;
+  });
+})();
+
+/* ---------- Formulario de contacto → WhatsApp ----------
+   Valida los campos, arma el mensaje y abre https://wa.me/ con el texto listo.
+   No hay backend: el mensaje lo envía el propio usuario desde WhatsApp
+   (aplicación instalada o WhatsApp Web). Los datos ingresados se guardan en el
+   navegador (localStorage) para conservarlos si el usuario vuelve a la página. */
+(function contactForm(){
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+  const DRAFT_KEY = 'hhc-contacto';
+  const fields = ['nombre', 'empresa', 'email', 'mensaje'].reduce((o, k) => (o[k] = form.elements[k], o), {});
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  // Reglas de validación: devuelven el mensaje de error o '' si el valor es válido.
+  const rules = {
+    nombre:  v => v ? '' : 'Ingresá tu nombre.',
+    email:   v => !v ? 'Ingresá tu correo electrónico.' : EMAIL_RE.test(v) ? '' : 'Revisá el formato del correo (por ejemplo, nombre@empresa.com).',
+    mensaje: v => v ? '' : 'Contanos brevemente tu consulta.'
+  };
+  const value = k => fields[k].value.trim();
+  const showError = (k, msg) => {
+    fields[k].setAttribute('aria-invalid', msg ? 'true' : 'false');
+    document.getElementById('e-' + k).textContent = msg;
+  };
+  const validate = k => { const msg = rules[k](value(k)); showError(k, msg); return !msg; };
+
+  // Conservar lo escrito entre visitas
+  try {
+    const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+    Object.keys(fields).forEach(k => { if (draft[k]) fields[k].value = draft[k]; });
+  } catch {}
+  const saveDraft = () => {
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(Object.fromEntries(Object.keys(fields).map(k => [k, fields[k].value])))); } catch {}
+  };
+
+  form.addEventListener('input', e => {
+    saveDraft();
+    const k = e.target.name;
+    if (rules[k] && e.target.getAttribute('aria-invalid') === 'true') validate(k); // corrige el error mientras escribe
+  });
+  Object.keys(rules).forEach(k => fields[k].addEventListener('blur', () => { if (fields[k].getAttribute('aria-invalid')) validate(k); }));
+
+  const buildMessage = () => [
+    'Hola! 👋',
+    '',
+    'Me gustaría consultar sobre sus servicios de desarrollo de software.',
+    '',
+    `*Nombre:* ${value('nombre')}`,
+    ...(value('empresa') ? [`*Empresa:* ${value('empresa')}`] : []),
+    `*Email:* ${value('email')}`,
+    '',
+    '*Consulta:*',
+    value('mensaje'),
+    '',
+    '_Consulta realizada desde la página web._'
+  ].join('\n');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault(); // sin recarga de página
+    const invalid = Object.keys(rules).filter(k => !validate(k));
+    if (invalid.length) { fields[invalid[0]].focus(); return; }
+
+    saveDraft();
+    const url = `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, '')}?text=${encodeURIComponent(buildMessage())}`;
+    // Pestaña nueva para que la página (y lo escrito) siga abierta; si el navegador
+    // bloquea la ventana, se abre en la misma pestaña.
+    const win = window.open(url, '_blank');
+    if (win) win.opener = null; else location.href = url;
+  });
+})();
+
+/* ---------- Navegación ---------- */
+(function nav(){
+  const nav = document.getElementById('nav'), burger = nav.querySelector('.burger'), menu = document.getElementById('menu');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 12);
+  onScroll(); addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); };
+  burger.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+
+  // Marca la sección visible en el menú
+  const links = [...menu.querySelectorAll('a[href^="#"]')];
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    links.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+})();
+
+/* ---------- Aparición suave al hacer scroll ---------- */
+(function reveal(){
+  const els = document.querySelectorAll('.rv');
+  if (reduceMotion || !('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  els.forEach(el => io.observe(el));
+})();
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
